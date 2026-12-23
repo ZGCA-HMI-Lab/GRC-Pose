@@ -1,0 +1,44 @@
+name: Deploy GRC-Pose project page
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "grc-pose-site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: ${{ github.event.repository.private == false }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload project site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: grc-pose-site
+
+      - name: Deploy project site
+        id: deployment
+        uses: actions/deploy-pages@v4

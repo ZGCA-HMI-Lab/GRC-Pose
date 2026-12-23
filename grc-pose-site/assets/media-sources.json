@@ -1,0 +1,479 @@
+{
+  "note": "Browser media preserves the benchmark excerpt timing and records the source and edits for selected project-page clips. Machine-specific source paths are omitted.",
+  "videos": [
+    {
+      "file": "assets/videos/grc-pose.mp4",
+      "source": "GRC-Pose teaser assembled from existing project and benchmark footage",
+      "edit": "Opening montage uses 20 HOT3D windows from 16 recordings, 7 YCBInEOAT clips and one interpolated LINEMOD view sequence. Inserted an 8-second Task Paradigm & Challenges scene after the opening montage. Retained the three-input introduction, method and results sections, benchmark footage, and closing montage. The existing soundtrack was pitch-preserving time-adjusted to the 94-second cut. Replaced the YCBInEOAT sequence with continuous 30 fps four-view projection using the synchronized GT, FoundationPose, RGBTrack and GRC-Pose meshes; added the shared gold reference-pose outline. The two lab sequences show magnified, vertex-colored SAM 3D meshes over dimmed RGB. The four HOT3D examples pair the reconstructed scene with the projected 3D bounding box and coordinate axes at the same instant. The tracking diagram uses HOT3D recording P0014_9a25ec6a, frame 1060. Six selected GeoCorr patch pairs illustrate feature similarity and surface locations. Four pairs link the SAM 3D mesh to RGB pixels and VGGT scene points for the two solver branches.",
+      "bytes": 42303486,
+      "visualizations": [
+        {
+          "interval_sec": [
+            76,
+            84
+          ],
+          "source_intervals_sec": {
+            "uncapped_marker": [
+              36.12,
+              39.85
+            ],
+            "water_cup": [
+              99.25,
+              102.6
+            ]
+          },
+          "presentation": "The retimed RGB and object views use interpolated poses and a stabilized cup orientation. The mesh is drawn in front of occluders."
+        },
+        {
+          "interval_sec": [
+            84,
+            88
+          ],
+          "source_frame_ranges": {
+            "white_mug": [
+              855,
+              944
+            ],
+            "coffee_pot": [
+              2320,
+              2420
+            ],
+            "toy_dinosaur": [
+              2330,
+              2403
+            ],
+            "bamboo_plate": [
+              1390,
+              1505
+            ]
+          },
+          "presentation": "Colored trails follow fixed mesh vertices and gold curves trace object centers. For display, we resample trails by projected distance, apply Gaussian smoothing and fit cubic splines with fixed endpoints. Earlier strokes fade at direction reversals. This leaves the tracked poses unchanged. Each inset magnifies the corresponding RGB crop. The lower panels project the same poses as 3D boxes and axes. Poses are interpolated between saved samples. A single depth scale per clip aligns the object with the reconstructed scene. Optical flow retimes RGB frames to the four-second cut. The coffee pot uses HOT3D recording P0014_9a25ec6a from the first README demo, with a single VGGT-Ω reconstruction and oriented mesh bounds."
+        }
+      ]
+    },
+    {
+      "file": "assets/videos/01_hot3d_whiteboard_marker.mp4",
+      "source": "paper supplementary video: 01_hot3d_whiteboard_marker.mp4",
+      "edit": "H.264 / faststart only; original full canvas, all frames and native timing retained",
+      "bytes": 14844583
+    },
+    {
+      "file": "assets/videos/02_hot3d_plate_bamboo.mp4",
+      "source": "paper supplementary video: 02_hot3d_plate_bamboo.mp4",
+      "edit": "H.264 / faststart only; original full canvas, all frames and native timing retained",
+      "bytes": 5948406
+    },
+    {
+      "file": "assets/videos/03_ycb_sugar_box.mp4",
+      "source": "paper supplementary video: 03_ycb_sugar_box.mp4",
+      "edit": "H.264 / faststart only; original full canvas, all frames and native timing retained",
+      "bytes": 3464775
+    },
+    {
+      "file": "assets/videos/04_ycb_bleach.mp4",
+      "source": "paper supplementary video: 04_ycb_bleach.mp4",
+      "edit": "H.264 / faststart only; original full canvas, all frames and native timing retained",
+      "bytes": 1932437
+    },
+    {
+      "file": "assets/videos/tracking_3d_highlight.mp4",
+      "source": "HOT3D RGB frames, saved GRC-Pose tracks, and the supplementary 3D tracking video",
+      "fps": 30,
+      "segments": [
+        {
+          "recording": "P0014_9a25ec6a",
+          "object": "mug_white",
+          "rgb_frames": [
+            840,
+            951
+          ],
+          "supplementary_frames": [
+            0,
+            111
+          ]
+        },
+        {
+          "recording": "P0009_02511c2f",
+          "object": "dino_toy",
+          "rgb_frames": [
+            2330,
+            2405
+          ],
+          "supplementary_frames": [
+            676,
+            751
+          ]
+        }
+      ],
+      "edit": "Frame ranges are inclusive. The upper left shows the original RGB view. The lower left shows a moving crop of the same frame with the projected 3D box and pose axes. Poses are interpolated between saved samples. The right panel shows the corresponding reconstructed scene at the original frame rate.",
+      "bytes": 9377528
+    },
+    {
+      "file": "assets/videos/self_marker_taskscale.mp4",
+      "source": "self-collected task-scale RGB and synchronized marker tracking poses",
+      "start_sec": 34.8,
+      "end_sec": 43.0,
+      "edit": "Retains the synchronized RGB and SAM 3 mask panels beside the reconstructed scene. Replaces the lower-left 3D crop with a moving RGB close-up of the same frame, overlaid with the marker's projected 3D box and camera-frame axes. Uses marker_uncapped through 40.9 s and marker_putaway from 41.0 s.",
+      "pose_phases": [
+        "marker_uncapped",
+        "marker_putaway"
+      ],
+      "pose_fps": 10,
+      "bytes": 24881616
+    },
+    {
+      "file": "assets/videos/self_cup_pour_taskscale.mp4",
+      "source": "self-collected task-scale RGB and synchronized cup tracking poses",
+      "start_sec": 99.0,
+      "end_sec": 107.4,
+      "edit": "Retains the synchronized RGB and SAM 3 mask panels beside the reconstructed scene. Replaces the lower-left 3D crop with a moving RGB close-up of the same frame, overlaid with the projected cup box and camera-frame axes.",
+      "pose_phase": "cup_pour",
+      "pose_fps": 2,
+      "bytes": 31842542
+    }
+  ],
+  "demos": [
+    {
+      "file": "assets/videos/demos/hot3d-coffee-pot.mp4",
+      "source": "HOT3D P0014_9a25ec6a, coffee_pot",
+      "first_frame": 2320,
+      "last_frame": 2420,
+      "frame_stride": 5,
+      "source_fps": 30,
+      "edit": "Projected the calibrated SAM3D bounds and axes using the saved dense tracking poses and VGGT intrinsics. Fixed 4:3 crop. MP4 at 6 fps, GIF at 10 fps."
+    },
+    {
+      "file": "assets/videos/demos/marker.mp4",
+      "source": "mot_adapter/demo_runs/hoi902_4_marker_uncapped_final_v30/artifacts/tracking_overlay.mp4",
+      "start_sec": 28.0,
+      "end_sec": 32.333333,
+      "edit": "Writing on a whiteboard. MP4 at source speed. GIF retains all frames at 120 ms per frame.",
+      "source_fps": 3
+    },
+    {
+      "file": "assets/videos/demos/console.mp4",
+      "source": "mot_adapter/demo_runs/hoi_agx_console_32_40_fps10_masktrack_v2/artifacts/overlay_frames",
+      "first_frame": 62,
+      "last_frame": 78,
+      "source_fps": 10,
+      "edit": "Handheld console rotation. Fixed center crop, all 17 overlay frames at 10 fps in both formats."
+    }
+  ],
+  "comparisons": {
+    "edit": "Consecutive RGB frames at 30 fps. Identical ground-truth-centered crops for all methods. Calibrated SAM 3D meshes projected with a depth buffer over dimmed RGB. Rotation uses SLERP and translation uses linear interpolation between saved poses. RGB input shows the unmodified crop.",
+    "pose_sources": {
+      "HOT3D": "Dense proxy-depth-gated GRC-Pose trajectories with transported anchor corrections and per-method dense tracking exports. Ground truth is sampled every five frames.",
+      "YCBInEOAT": "GRC-Pose v24 trust and external SAM3D tracking exports. Ground truth uses the per-frame annotations."
+    },
+    "files": [
+      {
+        "file": "assets/videos/comparison/mug-0.mp4",
+        "source": "P0014_9b7a0725",
+        "object": "mug_white",
+        "first_frame": 1050,
+        "last_frame": 1250,
+        "left": "Ground truth",
+        "right": "GRC-Pose",
+        "prediction_stride": 5,
+        "bytes": 1382516
+      },
+      {
+        "file": "assets/videos/comparison/mug-2.mp4",
+        "source": "P0014_9b7a0725",
+        "object": "mug_white",
+        "first_frame": 1050,
+        "last_frame": 1250,
+        "left": "FoundationPose (tracking)",
+        "right": "GRC-Pose",
+        "prediction_stride": 5,
+        "bytes": 1311226
+      },
+      {
+        "file": "assets/videos/comparison/mug-3.mp4",
+        "source": "P0014_9b7a0725",
+        "object": "mug_white",
+        "first_frame": 1050,
+        "last_frame": 1250,
+        "left": "RGBTrack",
+        "right": "GRC-Pose",
+        "prediction_stride": 5,
+        "bytes": 1326345
+      },
+      {
+        "file": "assets/videos/comparison/mug-4.mp4",
+        "source": "P0014_9b7a0725",
+        "object": "mug_white",
+        "first_frame": 1050,
+        "last_frame": 1250,
+        "left": "GigaPose",
+        "right": "GRC-Pose",
+        "prediction_stride": 5,
+        "bytes": 1449549
+      },
+      {
+        "file": "assets/videos/comparison/mug-5.mp4",
+        "source": "P0014_9b7a0725",
+        "object": "mug_white",
+        "first_frame": 1050,
+        "last_frame": 1250,
+        "left": "FreePose",
+        "right": "GRC-Pose",
+        "prediction_stride": 5,
+        "bytes": 1347905
+      },
+      {
+        "file": "assets/videos/comparison/mug-6.mp4",
+        "source": "P0014_9b7a0725",
+        "object": "mug_white",
+        "first_frame": 1050,
+        "last_frame": 1250,
+        "left": "Dynhor",
+        "right": "GRC-Pose",
+        "prediction_stride": 5,
+        "bytes": 1407908
+      },
+      {
+        "file": "assets/videos/comparison/mug-7.mp4",
+        "source": "P0014_9b7a0725",
+        "object": "mug_white",
+        "first_frame": 1050,
+        "last_frame": 1250,
+        "left": "RGB input",
+        "right": "GRC-Pose",
+        "prediction_stride": 5,
+        "bytes": 1694498
+      },
+      {
+        "file": "assets/videos/comparison/phone-0.mp4",
+        "source": "P0014_9a25ec6a",
+        "object": "cellphone",
+        "first_frame": 390,
+        "last_frame": 545,
+        "left": "Ground truth",
+        "right": "GRC-Pose",
+        "prediction_stride": 5,
+        "bytes": 1251365
+      },
+      {
+        "file": "assets/videos/comparison/phone-2.mp4",
+        "source": "P0014_9a25ec6a",
+        "object": "cellphone",
+        "first_frame": 390,
+        "last_frame": 545,
+        "left": "FoundationPose (tracking)",
+        "right": "GRC-Pose",
+        "prediction_stride": 5,
+        "bytes": 1148467
+      },
+      {
+        "file": "assets/videos/comparison/phone-3.mp4",
+        "source": "P0014_9a25ec6a",
+        "object": "cellphone",
+        "first_frame": 390,
+        "last_frame": 545,
+        "left": "RGBTrack",
+        "right": "GRC-Pose",
+        "prediction_stride": 5,
+        "bytes": 1166298
+      },
+      {
+        "file": "assets/videos/comparison/phone-4.mp4",
+        "source": "P0014_9a25ec6a",
+        "object": "cellphone",
+        "first_frame": 390,
+        "last_frame": 545,
+        "left": "GigaPose",
+        "right": "GRC-Pose",
+        "prediction_stride": 5,
+        "bytes": 1436234
+      },
+      {
+        "file": "assets/videos/comparison/phone-5.mp4",
+        "source": "P0014_9a25ec6a",
+        "object": "cellphone",
+        "first_frame": 390,
+        "last_frame": 545,
+        "left": "FreePose",
+        "right": "GRC-Pose",
+        "prediction_stride": 5,
+        "bytes": 1148467
+      },
+      {
+        "file": "assets/videos/comparison/phone-6.mp4",
+        "source": "P0014_9a25ec6a",
+        "object": "cellphone",
+        "first_frame": 390,
+        "last_frame": 545,
+        "left": "Dynhor",
+        "right": "GRC-Pose",
+        "prediction_stride": 5,
+        "bytes": 1242051
+      },
+      {
+        "file": "assets/videos/comparison/phone-7.mp4",
+        "source": "P0014_9a25ec6a",
+        "object": "cellphone",
+        "first_frame": 390,
+        "last_frame": 545,
+        "left": "RGB input",
+        "right": "GRC-Pose",
+        "prediction_stride": 5,
+        "bytes": 1620918
+      },
+      {
+        "file": "assets/videos/comparison/sugar-0.mp4",
+        "source": "sugar_box_yalehand0",
+        "object": "sugar box",
+        "first_frame": 480,
+        "last_frame": 720,
+        "left": "Ground truth",
+        "right": "GRC-Pose",
+        "prediction_stride": 20,
+        "bytes": 1358410
+      },
+      {
+        "file": "assets/videos/comparison/sugar-2.mp4",
+        "source": "sugar_box_yalehand0",
+        "object": "sugar box",
+        "first_frame": 480,
+        "last_frame": 720,
+        "left": "FoundationPose (tracking)",
+        "right": "GRC-Pose",
+        "prediction_stride": 20,
+        "bytes": 1393250
+      },
+      {
+        "file": "assets/videos/comparison/sugar-3.mp4",
+        "source": "sugar_box_yalehand0",
+        "object": "sugar box",
+        "first_frame": 480,
+        "last_frame": 720,
+        "left": "RGBTrack",
+        "right": "GRC-Pose",
+        "prediction_stride": 20,
+        "bytes": 1361690
+      },
+      {
+        "file": "assets/videos/comparison/sugar-4.mp4",
+        "source": "sugar_box_yalehand0",
+        "object": "sugar box",
+        "first_frame": 480,
+        "last_frame": 720,
+        "left": "GigaPose",
+        "right": "GRC-Pose",
+        "prediction_stride": 20,
+        "bytes": 1414469
+      },
+      {
+        "file": "assets/videos/comparison/sugar-5.mp4",
+        "source": "sugar_box_yalehand0",
+        "object": "sugar box",
+        "first_frame": 480,
+        "last_frame": 720,
+        "left": "FreePose",
+        "right": "GRC-Pose",
+        "prediction_stride": 20,
+        "bytes": 1428590
+      },
+      {
+        "file": "assets/videos/comparison/sugar-6.mp4",
+        "source": "sugar_box_yalehand0",
+        "object": "sugar box",
+        "first_frame": 480,
+        "last_frame": 720,
+        "left": "Dynhor",
+        "right": "GRC-Pose",
+        "prediction_stride": 20,
+        "bytes": 1422546
+      },
+      {
+        "file": "assets/videos/comparison/sugar-7.mp4",
+        "source": "sugar_box_yalehand0",
+        "object": "sugar box",
+        "first_frame": 480,
+        "last_frame": 720,
+        "left": "RGB input",
+        "right": "GRC-Pose",
+        "prediction_stride": 20,
+        "bytes": 1712083
+      },
+      {
+        "file": "assets/videos/comparison/bleach-0.mp4",
+        "source": "bleach0",
+        "object": "bleach bottle",
+        "first_frame": 60,
+        "last_frame": 260,
+        "left": "Ground truth",
+        "right": "GRC-Pose",
+        "prediction_stride": 20,
+        "bytes": 772026
+      },
+      {
+        "file": "assets/videos/comparison/bleach-2.mp4",
+        "source": "bleach0",
+        "object": "bleach bottle",
+        "first_frame": 60,
+        "last_frame": 260,
+        "left": "FoundationPose (tracking)",
+        "right": "GRC-Pose",
+        "prediction_stride": 20,
+        "bytes": 760942
+      },
+      {
+        "file": "assets/videos/comparison/bleach-3.mp4",
+        "source": "bleach0",
+        "object": "bleach bottle",
+        "first_frame": 60,
+        "last_frame": 260,
+        "left": "RGBTrack",
+        "right": "GRC-Pose",
+        "prediction_stride": 20,
+        "bytes": 773051
+      },
+      {
+        "file": "assets/videos/comparison/bleach-4.mp4",
+        "source": "bleach0",
+        "object": "bleach bottle",
+        "first_frame": 60,
+        "last_frame": 260,
+        "left": "GigaPose",
+        "right": "GRC-Pose",
+        "prediction_stride": 20,
+        "bytes": 820727
+      },
+      {
+        "file": "assets/videos/comparison/bleach-5.mp4",
+        "source": "bleach0",
+        "object": "bleach bottle",
+        "first_frame": 60,
+        "last_frame": 260,
+        "left": "FreePose",
+        "right": "GRC-Pose",
+        "prediction_stride": 20,
+        "bytes": 751315
+      },
+      {
+        "file": "assets/videos/comparison/bleach-6.mp4",
+        "source": "bleach0",
+        "object": "bleach bottle",
+        "first_frame": 60,
+        "last_frame": 260,
+        "left": "Dynhor",
+        "right": "GRC-Pose",
+        "prediction_stride": 20,
+        "bytes": 812801
+      },
+      {
+        "file": "assets/videos/comparison/bleach-7.mp4",
+        "source": "bleach0",
+        "object": "bleach bottle",
+        "first_frame": 60,
+        "last_frame": 260,
+        "left": "RGB input",
+        "right": "GRC-Pose",
+        "prediction_stride": 20,
+        "bytes": 934609
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+name: grc-pose
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - numpy=1.26.4
+  - pytorch=2.5.1
+  - torchvision=0.20.1
+  - pytorch-cuda=12.1
+  - libegl-devel
+  - pip
+  - pip:
+      - opencv-python-headless==4.9.0.80
+      - scipy==1.17.1
+      - trimesh==4.12.2
+      - pyrender==0.1.45
+      - pyglet==2.1.14
+      - kornia==0.8.3
+      - safetensors==0.7.0
+      - huggingface-hub[cli]==0.36.2
+      - PyYAML
+      - pillow==11.3.0
+      - einops
+      - omegaconf
+      - iopath

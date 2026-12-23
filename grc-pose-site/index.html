@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRC-Pose | Prior-Free 6D Object Pose Tracking</title>
+<meta name="description" content="GRC-Pose tracks unseen objects in monocular RGB video by matching generated object geometry to a reconstructed scene. AAAI 2027 Oral Presentation.">
+<meta property="og:image" content="https://zgca-hmi-lab.github.io/GRC-Pose/assets/posters/grc-pose.webp">
+<link rel="canonical" href="https://zgca-hmi-lab.github.io/GRC-Pose/">
+<link rel="icon" href="assets/branding/favicon.png">
+<link rel="preload" as="font" href="assets/vendor/DM-Sans.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <h1 class="mark"><img src="assets/branding/grc-pose-lockup.png" width="1422" height="276" alt="GRC-Pose"></h1>
+  <p class="title">Generation–Reconstruction Correspondence<br> for <span style="white-space:nowrap">Prior-Free</span> 6D Object Pose Tracking</p>
+  <p class="authors"><a href="https://scholar.google.com/citations?user=a0sN8ZoAAAAJ">Shiyang Liu<sup>1,2</sup></a> <a href="https://eric-lin-hkustgz.github.io/Weiquan-Lin.github.io/" target="_blank" rel="noopener noreferrer">Weiquan Lin<sup>3,2</sup></a> <span>Luping Xiao<sup>4,2</sup></span> <a href="https://bityia.github.io/" target="_blank" rel="noopener noreferrer">Jiadong Tang<sup>1</sup></a> <span>Yi Yang<sup>1</sup></span> <span>Yu Gao<sup>1</sup></span> <a href="https://seanchenxy.github.io/" target="_blank" rel="noopener noreferrer">Xingyu Chen<sup>2,✉</sup></a></p>
+  <p class="affil"><sup>1</sup>BIT&emsp;<sup>2</sup>ZGCA&emsp;<sup>3</sup>Xidian University&emsp;<sup>4</sup>BUPT&emsp;<span><sup>✉</sup>Corresponding author</span></p>
+  <p class="venue">AAAI 2027 · Oral Presentation</p>
+  <nav class="links" aria-label="Project links">
+    <a href="https://arxiv.org/abs/2609.39116" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" stroke="#b23838" fill="none" stroke-width="2"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>Paper</a>
+    <a href="https://github.com/ZGCA-HMI-Lab/GRC-Pose" target="_blank" rel="noopener noreferrer"><svg class="i-gh" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>Code</a>
+    <a href="assets/videos/grc-pose.mp4?v=a052a69d4a" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="4" width="22" height="16" rx="4" fill="#127e77"/><path fill="white" d="M10 8l6 4-6 4z"/></svg>Video</a>
+    <a href="#inspector"><svg viewBox="0 0 24 24" stroke="#235581" fill="none" stroke-width="2"><path d="M2 7l10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10"/></svg>Demo</a>
+  </nav>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <a class="cue" href="#abstract" aria-label="Scroll to abstract and teaser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+</header>
+<nav class="rail" aria-label="Sections"></nav>
+<main>
+  <section id="abstract" data-nav="Abstract"><h2>Abstract</h2>
+    <p class="abstract">Prior-free 6D object pose tracking seeks to recover the trajectory of an unseen object from a single RGB video without object-specific CAD models, posed reference images, or pose annotations. Geometric foundation models provide complementary object-centric and scene-centric cues, yet SAM3D CAD is indexed by an arbitrary object-local surface parameterization, whereas reconstructed evidence is expressed in a sequence-specific world frame with partial surface coverage. To exploit this complementarity, we formulate tracking as generation-reconstruction correspondence and introduce GRC-Pose, a correspondence-based framework that combines learned correspondence prediction with robust pose estimation. Concretely, GeoCorr-Matcher estimates weighted object-scene correspondences and per-match uncertainty for each pose candidate. FGH-Solver integrates these matches through multiple robust geometric estimators and sequence-level posterior inference, while a posterior-gated memory retains only inlier-supported observations through occlusion and viewpoint change. Extensive evaluation shows that with SAM3D CAD, GRC-Pose achieves state-of-the-art Average Recall and motion retention on HOT3D, improving the latter by 58% over prior art. On classical benchmarks including YCBInEOAT and LINEMOD, it remains highly competitive.</p>
+    <figure><a href="assets/figures/teaser.webp" target="_blank" rel="noopener"><img src="assets/figures/teaser.webp" width="3200" height="1735" alt="A generated object model supplies complete geometry. Scene reconstruction provides the camera trajectory and the visible surface." loading="lazy"></a><figcaption>A generated object model supplies complete geometry. Scene reconstruction provides the camera trajectory and the visible surface.</figcaption></figure>
+  </section>
+  <section id="s-tldr" class="bleed band" data-nav="TL;DR">
+    <h2>TL;DR</h2>
+    <p class="tldr"><span>Viewpoint and occlusion change which parts of an object we see in an RGB video.</span> <span>GRC-Pose recovers 6D motion by matching visible surfaces to the same generated 3D model.</span></p>
+    <video id="teaser" src="assets/videos/grc-pose.mp4?v=a052a69d4a" muted loop playsinline controls preload="none" poster="assets/posters/grc-pose.webp" aria-label="GRC-Pose overview, experiments and results"></video>
+  </section>
+  <div class="part" data-part="Results">
+    <section id="tracking" data-nav="3D Tracking">
+      <h2>From RGB Video to 3D Tracking</h2>
+      <video src="assets/videos/tracking_3d_highlight.mp4" muted loop playsinline controls preload="none" poster="assets/posters/hero-tracking.webp" aria-label="Synchronized RGB, projected pose boxes and axes, and 3D tracking of a white mug and a toy dinosaur on HOT3D"></video>
+    </section>
+    <section id="in-the-wild" data-nav="In the Wild">
+      <h2>Tracking in the Wild</h2>
+      <div class="picker" role="group" aria-label="Real-world clips">
+        <button aria-pressed="true" data-video="self_marker_taskscale" data-poster="self-marker">Whiteboard writing</button>
+        <button aria-pressed="false" data-video="self_cup_pour_taskscale" data-poster="self-cup">Pouring water</button>
+      </div>
+      <video src="assets/videos/self_marker_taskscale.mp4" muted loop playsinline controls preload="none" poster="assets/posters/self-marker.webp" aria-label="Whiteboard writing"></video>
+    </section>
+    <section id="inspector" data-nav="3D Demo">
+      <div class="viewer"><iframe title="GRC-Pose interactive 3D viewer" src="interactive-3d/web/index.html" allowfullscreen></iframe></div>
+    </section>
+  </div>
+  <div class="part band" data-part="Comparison">
+    <section id="compare" data-nav="Pose Tracking">
+      <h2>Comparison with Baselines</h2>
+      <div class="picker" role="group" aria-label="Benchmark clips">
+        <button aria-pressed="true" data-video="comparison/mug">HOT3D · Mug</button>
+        <button aria-pressed="false" data-video="comparison/phone">HOT3D · Phone</button>
+        <button aria-pressed="false" data-video="comparison/sugar">Sugar box</button>
+        <button aria-pressed="false" data-video="comparison/bleach">Bleach bottle</button>
+      </div>
+      <div class="wipe paired">
+        <video muted playsinline loop preload="none" poster="assets/posters/comparison.webp" src="assets/videos/comparison/mug-6.mp4" aria-label="Side-by-side 6D pose comparison"></video>
+        <canvas width="480" height="360" aria-label="Synchronized pose comparison"></canvas>
+        <span class="divider"></span><span id="left-label">Dynhor</span><span class="ours">GRC-Pose</span>
+        <span id="outside" hidden>Outside crop</span>
+        <input id="split" type="range" min="0" max="100" value="50" aria-label="Drag to compare poses" hidden>
+      </div>
+      <div class="transport">
+        <button id="play">Play</button>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Video position">
+        <select id="baseline" aria-label="Compare with GRC-Pose">
+          <option value="6">Dynhor</option><option value="2">FoundationPose (tracking)</option>
+          <option value="3">RGBTrack</option><option value="4">GigaPose</option>
+          <option value="5">FreePose</option><option value="0">Ground truth</option><option value="7">RGB input</option>
+        </select>
+        <button id="layout" aria-pressed="false">Wipe</button>
+      </div>
+      <p class="note">Both views use the same crop and SAM 3D mesh. Poses are interpolated between saved frames.</p>
+      <p class="note originals">Original comparisons &nbsp; <a id="original" href="assets/videos/01_hot3d_whiteboard_marker.mp4" target="_blank" rel="noopener">HOT3D 01 ↗</a> · <a href="assets/videos/02_hot3d_plate_bamboo.mp4" target="_blank" rel="noopener">HOT3D 02 ↗</a> · <a href="assets/videos/03_ycb_sugar_box.mp4" target="_blank" rel="noopener">Sugar box ↗</a> · <a href="assets/videos/04_ycb_bleach.mp4" target="_blank" rel="noopener">Bleach bottle ↗</a></p>
+    </section>
+    <section id="results" data-nav="Benchmarks">
+      <h2>Benchmark Results</h2>
+      <div class="metrics"><table>
+        <thead><tr><th>Method</th><th colspan="2">HOT3D</th><th>YCBInEOAT</th><th>LINEMOD</th></tr>
+          <tr><th></th><th>AR ↑</th><th>Motion ↑</th><th>ADD-S ↑</th><th>ADD-S ↑</th></tr></thead>
+        <tbody><tr><th>FoundationPose</th><td>3.4</td><td>2.4</td><td><strong>67.2</strong></td><td>84.1</td></tr>
+<tr><th>RGBTrack</th><td>3.4</td><td>1.3</td><td>21.5</td><td>2.1</td></tr>
+<tr><th>GigaPose</th><td>31.4</td><td>11.9</td><td>31.3</td><td>37.5</td></tr>
+<tr><th>FreePose</th><td>1.9</td><td>0.0</td><td>5.7</td><td>18.3</td></tr>
+<tr><th>Dynhor</th><td>31.9</td><td>17.0</td><td>25.5</td><td>85.5</td></tr>
+<tr><th>BIT</th><td>1.6</td><td>0.0</td><td>7.8</td><td>1.7</td></tr>
+<tr><th>GRC-Pose</th><td>34.0</td><td>26.9</td><td>67.0</td><td>86.1</td></tr></tbody>
+      </table></div>
+      <p class="note">Table 1 · All methods use SAM3D CAD. Scores are percentages. FoundationPose registers each evaluation frame independently.</p>
+      <figure><a href="assets/figures/GRC_main_compare.webp" target="_blank" rel="noopener"><img src="assets/figures/GRC_main_compare.webp" width="3200" height="2271" alt="Pose estimates on HOT3D, YCBInEOAT and LINEMOD with the same generated object models." loading="lazy"></a><figcaption>Pose estimates on HOT3D, YCBInEOAT and LINEMOD with the same generated object models.</figcaption></figure>
+    </section>
+  </div>
+  <div class="part" data-part="Method">
+    <section id="method" data-nav="Framework"><h2>Generation–Reconstruction Correspondence</h2>
+      <figure><a class="pipeline" aria-label="Open the complete framework and both module diagrams" href="assets/figures/method_overview.webp" target="_blank" rel="noopener"><img src="assets/figures/method_overview.webp" width="3200" height="1788" alt="GeoCorr-Matcher links object points to the scene. FGH-Solver scores pose hypotheses over time and updates the surface memory." loading="lazy"></a><figcaption>GeoCorr-Matcher links object points to the scene. FGH-Solver scores pose hypotheses over time and updates the surface memory.</figcaption></figure>
+    </section>
+    <section id="matcher" data-nav="GeoCorr-Matcher">
+      <h2>GeoCorr-Matcher</h2>
+      <figure class="module">
+        <a class="architecture" href="assets/figures/matcher-architecture.webp" target="_blank" rel="noopener">
+          <img src="assets/figures/matcher-architecture.webp" width="2340" height="1116" alt="GeoCorr-Matcher combines pose, scene and object features to predict correspondences and their reliability." loading="lazy">
+        </a>
+        <h3>Pose conditioning</h3>
+        <a href="assets/figures/GRC_candidate.webp" target="_blank" rel="noopener">
+          <img src="assets/figures/GRC_candidate.webp" width="3006" height="1396" alt="Cup and marker correspondences with and without pose conditioning, alongside the input and ground truth." loading="lazy">
+        </a>
+        <figcaption>Pose conditioning reduces outliers (orange) and retains more inliers (blue).</figcaption>
+      </figure>
+    </section>
+    <section id="solver" data-nav="FGH-Solver">
+      <h2>FGH-Solver</h2>
+      <figure class="module">
+        <a class="architecture" href="assets/figures/solver-architecture.webp" target="_blank" rel="noopener">
+          <img src="assets/figures/solver-architecture.webp" width="2187" height="1206" alt="FGH-Solver generates pose hypotheses, filters them across frames and refines the selected rotation." loading="lazy">
+        </a>
+        <h3>Solver variants</h3>
+        <a href="assets/figures/GRC_Solver.webp" target="_blank" rel="noopener">
+          <img src="assets/figures/GRC_Solver.webp" width="3200" height="1108" alt="Box and mug poses estimated by each solver alone, by direct averaging and by the full method, alongside the input and ground truth." loading="lazy">
+        </a>
+        <figcaption>Direct averaging merges two distinct poses. GRC-Pose scores them separately over time.</figcaption>
+      </figure>
+    </section>
+  </div>
+  <section id="bibtex" class="bleed band" data-nav="BibTeX"><h2>BibTeX</h2>
+    <div class="bib"><pre><code>@inproceedings{liu2027grcpose,
+  title     = {GRC-Pose: Generation-Reconstruction Correspondence for Prior-Free 6D Object Pose Tracking},
+  author    = {Liu, Shiyang and Lin, Weiquan and Xiao, Luping and Tang, Jiadong and Yang, Yi and Gao, Yu and Chen, Xingyu},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre><button class="copy">Copy</button></div>
+  </section>
+</main>
+<footer><p>GRC-Pose · AAAI 2027 · Oral Presentation &emsp; <a href="https://github.com/ZGCA-HMI-Lab/GRC-Pose">GitHub</a></p>
+  <p>Website adapted from <a href="https://zgca-hmi-lab.github.io/4LC/">4LC</a> by ZGCA HMI Lab.</p>
+</footer>
+</body>
+</html>

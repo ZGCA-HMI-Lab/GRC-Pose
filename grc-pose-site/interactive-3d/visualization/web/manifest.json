@@ -1,0 +1,588 @@
+{
+  "viewer": "Interactive GRC-Pose tracking with VGGT scene points and SAM 3D meshes",
+  "confidence": "VGGT depth confidence at the 50th percentile with relative depth-edge suppression",
+  "foreground": "SAM3 foreground pixels are removed from scene support when the matching CAD is visible",
+  "sampling": "Selected recorded frames in chronological order",
+  "cases": [
+    {
+      "id": "white_mug",
+      "objects": [
+        "mug_white"
+      ],
+      "frame_count": 16,
+      "frame_indices": [
+        1075,
+        1120,
+        1195,
+        1280,
+        1475,
+        1515,
+        1655,
+        2035,
+        2460,
+        2780,
+        2920,
+        3110,
+        3270,
+        3470,
+        3630,
+        3885
+      ],
+      "point_capacity": 75000,
+      "scene_counts": [
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000
+      ],
+      "sam3_masked_pixels": [
+        4975,
+        4429,
+        13773,
+        7254,
+        4393,
+        1117,
+        1043,
+        870,
+        1264,
+        9973,
+        10820,
+        14816,
+        15017,
+        7528,
+        11665,
+        10942
+      ],
+      "scene_bounds_min": [
+        -2.09375,
+        -2.720703125,
+        -0.2529296875
+      ],
+      "scene_bounds_max": [
+        1.8212890625,
+        1.615234375,
+        3.2421875
+      ],
+      "scene_chunks": [
+        {
+          "start_frame": 0,
+          "frame_count": 1,
+          "scene_xyz": "scene_xyz_000.u16",
+          "scene_rgb": "scene_rgb_000.u8"
+        },
+        {
+          "start_frame": 1,
+          "frame_count": 3,
+          "scene_xyz": "scene_xyz_001.u16",
+          "scene_rgb": "scene_rgb_001.u8"
+        },
+        {
+          "start_frame": 4,
+          "frame_count": 4,
+          "scene_xyz": "scene_xyz_002.u16",
+          "scene_rgb": "scene_rgb_002.u8"
+        },
+        {
+          "start_frame": 8,
+          "frame_count": 4,
+          "scene_xyz": "scene_xyz_003.u16",
+          "scene_rgb": "scene_rgb_003.u8"
+        },
+        {
+          "start_frame": 12,
+          "frame_count": 4,
+          "scene_xyz": "scene_xyz_004.u16",
+          "scene_rgb": "scene_rgb_004.u8"
+        }
+      ],
+      "camera_centers": "camera_centers.f32",
+      "camera_rotations": "camera_rotations.f32",
+      "camera_intrinsics": "camera_intrinsics.f32",
+      "rgb_atlas": {
+        "path": "rgb_atlas.webp",
+        "columns": 4,
+        "rows": 4,
+        "width": 192,
+        "height": 192
+      },
+      "objects_data": [
+        {
+          "name": "mug_white",
+          "vertex_count": 6000,
+          "face_count": 12000,
+          "vertices": "mesh_0_vertices.f32",
+          "faces": "mesh_0_faces.u32",
+          "rgb": "mesh_0_rgb.u8",
+          "poses": "mesh_0_poses.f32",
+          "valid": "mesh_0_valid.u8"
+        }
+      ],
+      "caption": "Single-object view of the mug from the included HOT3D sequence.",
+      "foreground_objects": ["mug_white"],
+      "scene_display_adjustments": {
+        "0": {
+          "normal_viewer": [0.033357769102, -0.432442292466, 0.901044351255],
+          "offset_m": -0.439534087351,
+          "depth_scale": 1.307090242409,
+          "inlier_threshold_m": 0.01
+        },
+        "1": {
+          "normal_viewer": [-0.008634596829, -0.486779810759, 0.873482031627],
+          "offset_m": -0.462086647967,
+          "depth_scale": 1.190226340053,
+          "inlier_threshold_m": 0.01
+        }
+      }
+    },
+    {
+      "id": "multi_object",
+      "objects": [
+        "mug_white",
+        "keyboard",
+        "mouse"
+      ],
+      "foreground_objects": ["mug_white"],
+      "scene_display_adjustments": {
+        "0": {
+          "normal_viewer": [0.033357769102, -0.432442292466, 0.901044351255],
+          "offset_m": -0.439534087351,
+          "depth_scale": 1.307090242409,
+          "inlier_threshold_m": 0.01
+        },
+        "1": {
+          "normal_viewer": [-0.008634596829, -0.486779810759, 0.873482031627],
+          "offset_m": -0.462086647967,
+          "depth_scale": 1.190226340053,
+          "inlier_threshold_m": 0.01
+        }
+      },
+      "frame_count": 16,
+      "frame_indices": [
+        1075,
+        1120,
+        1195,
+        1280,
+        1475,
+        1515,
+        1655,
+        2035,
+        2460,
+        2780,
+        2920,
+        3110,
+        3270,
+        3470,
+        3630,
+        3885
+      ],
+      "point_capacity": 75000,
+      "scene_counts": [
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000
+      ],
+      "sam3_masked_pixels": [
+        4975,
+        4429,
+        13773,
+        7254,
+        4393,
+        1117,
+        1043,
+        870,
+        1264,
+        9973,
+        10820,
+        14816,
+        15017,
+        7528,
+        11665,
+        10942
+      ],
+      "scene_bounds_min": [
+        -2.09375,
+        -2.720703125,
+        -0.2529296875
+      ],
+      "scene_bounds_max": [
+        1.8212890625,
+        1.615234375,
+        3.2421875
+      ],
+      "scene_chunks": [
+        {
+          "start_frame": 0,
+          "frame_count": 1,
+          "scene_xyz": "scene_xyz_000.u16",
+          "scene_rgb": "scene_rgb_000.u8"
+        },
+        {
+          "start_frame": 1,
+          "frame_count": 3,
+          "scene_xyz": "scene_xyz_001.u16",
+          "scene_rgb": "scene_rgb_001.u8"
+        },
+        {
+          "start_frame": 4,
+          "frame_count": 4,
+          "scene_xyz": "scene_xyz_002.u16",
+          "scene_rgb": "scene_rgb_002.u8"
+        },
+        {
+          "start_frame": 8,
+          "frame_count": 4,
+          "scene_xyz": "scene_xyz_003.u16",
+          "scene_rgb": "scene_rgb_003.u8"
+        },
+        {
+          "start_frame": 12,
+          "frame_count": 4,
+          "scene_xyz": "scene_xyz_004.u16",
+          "scene_rgb": "scene_rgb_004.u8"
+        }
+      ],
+      "camera_centers": "camera_centers.f32",
+      "camera_rotations": "camera_rotations.f32",
+      "camera_intrinsics": "camera_intrinsics.f32",
+      "rgb_atlas": {
+        "path": "rgb_atlas.webp",
+        "columns": 4,
+        "rows": 4,
+        "width": 192,
+        "height": 192
+      },
+      "objects_data": [
+        {
+          "name": "mug_white",
+          "vertex_count": 6000,
+          "face_count": 12000,
+          "vertices": "mesh_0_vertices.f32",
+          "faces": "mesh_0_faces.u32",
+          "rgb": "mesh_0_rgb.u8",
+          "poses": "mesh_0_poses.f32",
+          "valid": "mesh_0_valid.u8"
+        },
+        {
+          "name": "keyboard",
+          "vertex_count": 2704,
+          "face_count": 3876,
+          "vertices": "mesh_1_vertices.f32",
+          "faces": "mesh_1_faces.u32",
+          "rgb": "mesh_1_rgb.u8",
+          "poses": "mesh_1_poses.f32",
+          "valid": "mesh_1_valid.u8"
+        },
+        {
+          "name": "mouse",
+          "vertex_count": 3405,
+          "face_count": 6806,
+          "vertices": "mesh_2_vertices.f32",
+          "faces": "mesh_2_faces.u32",
+          "rgb": "mesh_2_rgb.u8",
+          "poses": "mesh_2_poses.f32",
+          "valid": "mesh_2_valid.u8"
+        }
+      ]
+    },
+    {
+      "id": "symmetric_objects",
+      "objects": [
+        "dino_toy"
+      ],
+      "frame_count": 16,
+      "frame_indices": [
+        2370,
+        2575,
+        2595,
+        2705,
+        2725,
+        2765,
+        2845,
+        2880,
+        2985,
+        3115,
+        3350,
+        3505,
+        3645,
+        3725,
+        3775,
+        3865
+      ],
+      "point_capacity": 75000,
+      "scene_counts": [
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000
+      ],
+      "sam3_masked_pixels": [
+        926,
+        2353,
+        2725,
+        2341,
+        3182,
+        3839,
+        2588,
+        3958,
+        3027,
+        2308,
+        2841,
+        6677,
+        2844,
+        4678,
+        4543,
+        4889
+      ],
+      "scene_bounds_min": [
+        -2.4453125,
+        -2.26953125,
+        -0.779296875
+      ],
+      "scene_bounds_max": [
+        2.673828125,
+        1.8154296875,
+        2.669921875
+      ],
+      "scene_chunks": [
+        {
+          "start_frame": 0,
+          "frame_count": 1,
+          "scene_xyz": "scene_xyz_000.u16",
+          "scene_rgb": "scene_rgb_000.u8"
+        },
+        {
+          "start_frame": 1,
+          "frame_count": 3,
+          "scene_xyz": "scene_xyz_001.u16",
+          "scene_rgb": "scene_rgb_001.u8"
+        },
+        {
+          "start_frame": 4,
+          "frame_count": 4,
+          "scene_xyz": "scene_xyz_002.u16",
+          "scene_rgb": "scene_rgb_002.u8"
+        },
+        {
+          "start_frame": 8,
+          "frame_count": 4,
+          "scene_xyz": "scene_xyz_003.u16",
+          "scene_rgb": "scene_rgb_003.u8"
+        },
+        {
+          "start_frame": 12,
+          "frame_count": 4,
+          "scene_xyz": "scene_xyz_004.u16",
+          "scene_rgb": "scene_rgb_004.u8"
+        }
+      ],
+      "camera_centers": "camera_centers.f32",
+      "camera_rotations": "camera_rotations.f32",
+      "camera_intrinsics": "camera_intrinsics.f32",
+      "rgb_atlas": {
+        "path": "rgb_atlas.webp",
+        "columns": 4,
+        "rows": 4,
+        "width": 192,
+        "height": 192
+      },
+      "objects_data": [
+        {
+          "name": "dino_toy",
+          "vertex_count": 6002,
+          "face_count": 12000,
+          "vertices": "mesh_0_vertices.f32",
+          "faces": "mesh_0_faces.u32",
+          "rgb": "mesh_0_rgb.u8",
+          "poses": "mesh_0_poses.f32",
+          "valid": "mesh_0_valid.u8"
+        }
+      ]
+    },
+    {
+      "id": "cluttered_objects",
+      "objects": [
+        "mug_white",
+        "plate_bamboo",
+        "cellphone"
+      ],
+      "foreground_objects": ["mug_white"],
+      "frame_count": 16,
+      "frame_indices": [
+        2840,
+        2850,
+        2890,
+        2940,
+        2970,
+        3000,
+        3030,
+        3090,
+        3150,
+        3205,
+        3270,
+        3300,
+        3320,
+        3350,
+        3370,
+        3380
+      ],
+      "point_capacity": 75000,
+      "scene_counts": [
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000,
+        75000
+      ],
+      "sam3_masked_pixels": [
+        5069,
+        2836,
+        3672,
+        2860,
+        3867,
+        2664,
+        2805,
+        2844,
+        2746,
+        2711,
+        6631,
+        3481,
+        3840,
+        3934,
+        4438,
+        4651
+      ],
+      "scene_bounds_min": [
+        -2.361328125,
+        -1.9326171875,
+        -0.60107421875
+      ],
+      "scene_bounds_max": [
+        2.048828125,
+        1.8056640625,
+        2.390625
+      ],
+      "scene_chunks": [
+        {
+          "start_frame": 0,
+          "frame_count": 1,
+          "scene_xyz": "scene_xyz_000.u16",
+          "scene_rgb": "scene_rgb_000.u8"
+        },
+        {
+          "start_frame": 1,
+          "frame_count": 3,
+          "scene_xyz": "scene_xyz_001.u16",
+          "scene_rgb": "scene_rgb_001.u8"
+        },
+        {
+          "start_frame": 4,
+          "frame_count": 4,
+          "scene_xyz": "scene_xyz_002.u16",
+          "scene_rgb": "scene_rgb_002.u8"
+        },
+        {
+          "start_frame": 8,
+          "frame_count": 4,
+          "scene_xyz": "scene_xyz_003.u16",
+          "scene_rgb": "scene_rgb_003.u8"
+        },
+        {
+          "start_frame": 12,
+          "frame_count": 4,
+          "scene_xyz": "scene_xyz_004.u16",
+          "scene_rgb": "scene_rgb_004.u8"
+        }
+      ],
+      "camera_centers": "camera_centers.f32",
+      "camera_rotations": "camera_rotations.f32",
+      "camera_intrinsics": "camera_intrinsics.f32",
+      "rgb_atlas": {
+        "path": "rgb_atlas.webp",
+        "columns": 4,
+        "rows": 4,
+        "width": 192,
+        "height": 192
+      },
+      "objects_data": [
+        {
+          "name": "mug_white",
+          "vertex_count": 6000,
+          "face_count": 12000,
+          "vertices": "mesh_0_vertices.f32",
+          "faces": "mesh_0_faces.u32",
+          "rgb": "mesh_0_rgb.u8",
+          "poses": "mesh_0_poses.f32",
+          "valid": "mesh_0_valid.u8"
+        },
+        {
+          "name": "plate_bamboo",
+          "vertex_count": 6002,
+          "face_count": 12000,
+          "vertices": "mesh_1_vertices.f32",
+          "faces": "mesh_1_faces.u32",
+          "rgb": "mesh_1_rgb.u8",
+          "poses": "mesh_1_poses.f32",
+          "valid": "mesh_1_valid.u8"
+        },
+        {
+          "name": "cellphone",
+          "vertex_count": 1484,
+          "face_count": 2697,
+          "vertices": "mesh_2_vertices.f32",
+          "faces": "mesh_2_faces.u32",
+          "rgb": "mesh_2_rgb.u8",
+          "poses": "mesh_2_poses.f32",
+          "valid": "mesh_2_valid.u8"
+        }
+      ]
+    }
+  ]
+}

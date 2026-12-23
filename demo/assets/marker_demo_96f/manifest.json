@@ -1,0 +1,32 @@
+{
+  "name": "GRC-Pose marker sequence posterior demo",
+  "scene_id": "marker_demo_96f",
+  "sequence": "self-collected marker tracking sequence; prepared support for 96 frames and 16 hypotheses per frame",
+  "input_stage": "precomputed GRC correspondence candidates, recording-local geometric parent poses, and RGB-derived adjacent motion",
+  "checkpoint": "../../weights/marker_demo_posterior_seed41.pt",
+  "checkpoint_kind": "sequence-adapted posterior checkpoint; suitable for replaying this bundled sequence, not a universal pretrained model",
+  "adaptation": "48 epochs, seed 41, geometric-parent self-supervision; no ground-truth pose labels or external pose tracks",
+  "outputs": "posterior candidate updates and support-contained geometric-parent fusion",
+  "raw_video_or_mcap_included": false,
+  "frames": 96,
+  "hypotheses_per_frame": 16,
+  "feature_fields": [
+    "score",
+    "canonical_prior_score",
+    "native_score",
+    "proposal_score",
+    "inlier_ratio",
+    "sim_mean",
+    "mask_f1",
+    "depth_abs_norm_median",
+    "bbox_center_px",
+    "loftr_inlier_ratio",
+    "loftr_residual_median",
+    "solver_coupled_energy",
+    "solver_coupled_match_mass",
+    "solver_coupled_match_entropy",
+    "solver_coupled_observability",
+    "solver_coupled_heldout_improvement",
+    "rank"
+  ]
+}

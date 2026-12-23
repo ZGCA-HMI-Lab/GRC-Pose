@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+demo/output/
+third_party/dinov3/
+third_party/sam3/
+third_party/sam-3d-objects/
+third_party/vggt-omega/
+checkpoints/
